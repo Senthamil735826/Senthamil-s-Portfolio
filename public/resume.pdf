@@ -1,0 +1,82 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1483 >>
+stream
+BT
+/F2 20 Tf
+1 0 0 1 54 750 Tm
+(SENTHAMIL SELVAN J) Tj
+/F1 10 Tf
+1 0 0 1 54 730 Tm
+(AI & Software Developer  |  Chennai, India  |  hello@senthamilselvan.dev) Tj
+/F2 12 Tf
+1 0 0 1 54 695 Tm
+(SUMMARY) Tj
+/F1 10 Tf
+1 0 0 1 54 678 Tm
+(Software Developer and AI/ML enthusiast building full-stack web applications,) Tj
+/F1 10 Tf
+1 0 0 1 54 664 Tm
+(generative AI workflows, agentic AI systems, and clean user interfaces.) Tj
+/F2 12 Tf
+1 0 0 1 54 632 Tm
+(ROLES & FOCUS) Tj
+/F1 10 Tf
+1 0 0 1 54 615 Tm
+(- Software Developer & Full-Stack Developer \\(Next.js, React, TypeScript, Node.js\\)) Tj
+/F1 10 Tf
+1 0 0 1 54 601 Tm
+(- AI & Machine Learning Enthusiast  |  Generative AI & Agentic AI Explorer) Tj
+/F1 10 Tf
+1 0 0 1 54 587 Tm
+(- UI/UX Design Enthusiast \\(Tailwind CSS, Design Systems, Accessibility\\)) Tj
+/F2 12 Tf
+1 0 0 1 54 555 Tm
+(SELECTED PROJECTS [SAMPLE]) Tj
+/F1 10 Tf
+1 0 0 1 54 538 Tm
+(Monolith Ledger \\(2026\\) - Real-time multi-currency treasury dashboard \\(Next.js, PostgreSQL\\)) Tj
+/F1 10 Tf
+1 0 0 1 54 524 Tm
+(Kaveri Dispatch \\(2025\\) - Low-latency fleet telemetry console \\(React, Node.js, Redis\\)) Tj
+/F1 10 Tf
+1 0 0 1 54 510 Tm
+(Typeframe Studio \\(2025\\) - Browser poster & kinetic typography editor \\(TypeScript, Canvas\\)) Tj
+/F1 10 Tf
+1 0 0 1 54 496 Tm
+(Northstar Docs \\(2024\\) - Collaborative markdown knowledge base \\(Next.js, Drizzle, SQLite\\)) Tj
+/F1 9 Tf
+1 0 0 1 54 455 Tm
+(Note: Replace public/resume.pdf with your own exported PDF anytime.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000001785 00000 n 
+0000001855 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1930
+%%EOF

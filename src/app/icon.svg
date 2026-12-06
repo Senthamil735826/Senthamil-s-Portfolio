@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#0F172A" />
+  <rect
+    x="2"
+    y="2"
+    width="60"
+    height="60"
+    rx="12"
+    stroke="#38BDF8"
+    stroke-opacity="0.35"
+    stroke-width="1.5"
+  />
+  <!-- Futuristic corner accents -->
+  <path d="M10 16V10H16" stroke="#38BDF8" stroke-width="2" stroke-linecap="square" />
+  <path d="M48 54H54V48" stroke="#38BDF8" stroke-width="2" stroke-linecap="square" />
+
+  <!-- First S -->
+  <path
+    d="M28 21H17L14 24V30L17 33H26L29 36V42L26 45H14"
+    stroke="#F8FAFC"
+    stroke-width="3.6"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
+  />
+  <!-- Second S in Sky Blue -->
+  <path
+    d="M49 21H38L35 24V30L38 33H47L50 36V42L47 45H35"
+    stroke="#38BDF8"
+    stroke-width="3.6"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
+  />
+</svg>
