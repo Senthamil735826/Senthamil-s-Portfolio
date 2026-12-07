@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Bebas_Neue } from "next/font/google";
 import "./globals.css";
+import "./preloader.css";
+import Preloader from "@/components/Preloader";
 import { site } from "@/data/site";
 
 const bebasNeue = Bebas_Neue({
@@ -51,6 +53,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${bebasNeue.variable} ${archivo.variable}`}>
       <body className="bg-bg text-fg font-sans selection:bg-fg selection:text-bg">
+        <Preloader />
         {children}
       </body>
     </html>

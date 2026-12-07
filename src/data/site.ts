@@ -149,11 +149,10 @@ export const site = {
     email: "hello@senthamilselvan.dev",
     copyLabel: "Copy email",
     copiedLabel: "Copied",
-    // [SAMPLE] Replace with your real social profile URLs
     socials: [
-      { label: "GitHub", href: "https://github.com/" },
-      { label: "LinkedIn", href: "https://linkedin.com/" },
-      { label: "Instagram", href: "https://instagram.com/" },
+      { label: "GitHub", href: "https://github.com/Senthamil735826" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/senthamil-selvan-j/" },
+      { label: "Instagram", href: "https://www.instagram.com/_its_me_senthamil_/" },
     ] satisfies SocialLink[],
   },
 

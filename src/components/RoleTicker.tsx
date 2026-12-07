@@ -72,7 +72,10 @@ export default function RoleTicker({ roles }: RoleTickerProps) {
   const visibleText = currentRole.slice(0, charCount);
 
   return (
-    <div className="flex w-full items-center">
+    <div className="flex w-full flex-col items-center text-center">
+      <span className="mb-2 text-[10px] font-medium uppercase tracking-[0.22em] text-muted sm:text-[11px]">
+        Skills
+      </span>
       <span className="sr-only" aria-live="polite">
         {currentRole}
       </span>

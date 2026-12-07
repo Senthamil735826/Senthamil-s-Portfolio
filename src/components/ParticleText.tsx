@@ -47,18 +47,16 @@ export default function ParticleText({
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    // Logical CSS dimensions of the canvas
     let width = 0;
     let height = 0;
     let dpr = 1;
     let gap = 2;
     let radius = 120;
-    let fgColor = "#111111";
+    let fgColor = "#FFFFFF";
+    let isDarkMode = true;
 
-    // Cached offscreen image of the crisp static text for idle frames
     let cachedCanvas: HTMLCanvasElement | null = null;
 
-    // Typed arrays for particle state
     let count = 0;
     let hx = new Float32Array(0);
     let hy = new Float32Array(0);
@@ -69,23 +67,21 @@ export default function ParticleText({
     let weight = new Float32Array(0);
     let settled = true;
 
-    // Reusable bucket arrays for batched drawing (5 opacity levels)
     let buckets: Int32Array[] = OPACITY_LEVELS.map(() => new Int32Array(0));
     const bucketCounts = new Int32Array(OPACITY_LEVELS.length);
 
-    // Subtle ambient floating dots
     let dots: AmbientDot[] = [];
 
-    // Pointer state
     let pointerActive = false;
     let pointerIsTouch = false;
     let pointerX = -9999;
     let pointerY = -9999;
     let ringAngle = 0;
+    let lastTime = performance.now();
 
     const readFgColor = () => {
-      const computed = getComputedStyle(container).color;
-      fgColor = computed || "#111111";
+      isDarkMode = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      fgColor = isDarkMode ? "#FFFFFF" : "#111111";
     };
 
     const initAmbientDots = (w: number, h: number) => {
@@ -110,11 +106,9 @@ export default function ParticleText({
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = Math.floor(rect.width);
 
-      // Compute font family from the hidden probe styled with Tailwind `font-display`
       const fontFamily =
         getComputedStyle(probe).fontFamily || '"Bebas Neue", sans-serif';
 
-      // Size font so text spans ~96% of container width
       const targetWidth = width * 0.96;
       const offscreen = document.createElement("canvas");
       const octx = offscreen.getContext("2d", { willReadFrequently: true });
@@ -122,19 +116,16 @@ export default function ParticleText({
 
       let fontSize = Math.max(36, Math.floor(width * 0.22));
       octx.font = `400 ${fontSize}px ${fontFamily}`;
-      let measured = octx.measureText(text).width;
+      const measured = octx.measureText(text).width;
       if (measured > 0) {
         fontSize = Math.floor(fontSize * (targetWidth / measured));
       }
 
-      // Vertical padding above and below text for dust dispersion
       const padY = Math.round(Math.min(72, Math.max(32, fontSize * 0.42)));
       octx.font = `400 ${fontSize}px ${fontFamily}`;
       const metrics = octx.measureText(text);
-      const ascent =
-        metrics.actualBoundingBoxAscent || fontSize * 0.78;
-      const descent =
-        metrics.actualBoundingBoxDescent || fontSize * 0.08;
+      const ascent = metrics.actualBoundingBoxAscent || fontSize * 0.78;
+      const descent = metrics.actualBoundingBoxDescent || fontSize * 0.08;
       const textHeight = Math.ceil(ascent + descent);
       const renderedWidth = Math.min(width, Math.ceil(metrics.width));
 
@@ -144,13 +135,11 @@ export default function ParticleText({
       height = textHeight + padY * 2;
       radius = Math.max(90, Math.min(150, width * 0.13));
 
-      // Resize display canvas
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
 
-      // Draw crisp text at 1x CSS pixels on offscreen canvas for pixel sampling
       offscreen.width = width;
       offscreen.height = height;
       octx.clearRect(0, 0, width, height);
@@ -161,7 +150,6 @@ export default function ParticleText({
       const baselineY = padY + ascent;
       octx.fillText(text, width / 2, baselineY);
 
-      // Build cached DPR-scaled static image for idle frames & reduced motion
       const cache = document.createElement("canvas");
       cache.width = Math.floor(width * dpr);
       cache.height = Math.floor(height * dpr);
@@ -176,20 +164,20 @@ export default function ParticleText({
       }
       cachedCanvas = cache;
 
-      // Sample pixels and choose grid gap to stay under particle budget
       const imgData = octx.getImageData(0, 0, width, height).data;
-      const maxParticles = width < 600 ? 16000 : 45000;
+      const maxParticles = width < 600 ? 22000 : 65000;
 
-      let chosenGap = width < 600 ? 2 : 2;
+      let chosenGap = 1.5;
       let sampledCount = 0;
 
-      // Determine optimal integer gap
       while (chosenGap <= 10) {
         let c = 0;
         for (let y = 0; y < height; y += chosenGap) {
-          const rowOffset = y * width;
+          const iy = Math.floor(y);
+          const rowOffset = iy * width;
           for (let x = 0; x < width; x += chosenGap) {
-            if (imgData[(rowOffset + x) * 4 + 3] > 128) {
+            const ix = Math.floor(x);
+            if (imgData[(rowOffset + ix) * 4 + 3] > 128) {
               c++;
             }
           }
@@ -198,7 +186,7 @@ export default function ParticleText({
           sampledCount = c;
           break;
         }
-        chosenGap++;
+        chosenGap += 0.5;
       }
 
       gap = chosenGap;
@@ -216,16 +204,18 @@ export default function ParticleText({
 
       let idx = 0;
       for (let y = 0; y < height; y += gap) {
-        const rowOffset = y * width;
+        const iy = Math.floor(y);
+        const rowOffset = iy * width;
         for (let x = 0; x < width; x += gap) {
-          if (imgData[(rowOffset + x) * 4 + 3] > 128) {
+          const ix = Math.floor(x);
+          if (imgData[(rowOffset + ix) * 4 + 3] > 128) {
             hx[idx] = x;
             hy[idx] = y;
             px[idx] = x;
             py[idx] = y;
             vx[idx] = 0;
             vy[idx] = 0;
-            weight[idx] = 0.3 + Math.random() * 1.4;
+            weight[idx] = 0.35 + Math.random() * 1.3;
             idx++;
           }
         }
@@ -255,13 +245,11 @@ export default function ParticleText({
         if (d.y < -10) d.y = height + 10;
         if (d.y > height + 10) d.y = -10;
 
-        // Soft halo
         ctx.globalAlpha = d.alpha * 0.22;
         ctx.beginPath();
         ctx.arc(d.x, d.y, d.r * 3.2, 0, Math.PI * 2);
         ctx.fill();
 
-        // Core dot
         ctx.globalAlpha = d.alpha;
         ctx.beginPath();
         ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
@@ -287,17 +275,20 @@ export default function ParticleText({
       ctx.globalAlpha = 1;
     };
 
-    const tick = () => {
+    const tick = (now: number) => {
       if (disposed) return;
       if (!isInView || !isTabVisible || reducedMotion) {
         rafId = 0;
         return;
       }
 
+      const dt = Math.min(2.2, Math.max(0.25, (now - lastTime) / 16.667));
+      lastTime = now;
+
       const r2 = radius * radius;
-      const spring = 0.085;
-      const damping = 0.82;
-      const pushStrength = 15;
+      const spring = 0.18;
+      const damping = Math.pow(0.72, dt);
+      const pushStrength = 14;
       let anyMoving = false;
 
       if (!settled || pointerActive) {
@@ -321,33 +312,31 @@ export default function ParticleText({
               const norm = 1 - dist / radius;
               const falloff = norm * norm * weight[i];
               const invDist = 1 / dist;
-              const noiseX = (Math.random() - 0.5) * 0.9;
-              const noiseY = (Math.random() - 0.5) * 0.9;
+              const noiseX = (Math.random() - 0.5) * 0.75;
+              const noiseY = (Math.random() - 0.5) * 0.75;
 
-              vxi += (dx * invDist + noiseX) * falloff * pushStrength;
-              vyi += (dy * invDist + noiseY) * falloff * pushStrength;
+              vxi += (dx * invDist + noiseX) * falloff * pushStrength * dt;
+              vyi += (dy * invDist + noiseY) * falloff * pushStrength * dt;
             }
           }
 
-          // Spring back home
           const hdx = homeX - x;
           const hdy = homeY - y;
-          vxi = (vxi + hdx * spring) * damping;
-          vyi = (vyi + hdy * spring) * damping;
+          vxi = (vxi + hdx * spring * dt) * damping;
+          vyi = (vyi + hdy * spring * dt) * damping;
 
-          x += vxi;
-          y += vyi;
+          x += vxi * dt;
+          y += vyi * dt;
 
-          // Snap cleanly when close to home and slow
           const dispSq = (x - homeX) * (x - homeX) + (y - homeY) * (y - homeY);
           const speedSq = vxi * vxi + vyi * vyi;
 
-          if (dispSq < 0.06 && speedSq < 0.06 && !pointerActive) {
+          if (dispSq < 0.25 && speedSq < 0.25 && !pointerActive) {
             x = homeX;
             y = homeY;
             vxi = 0;
             vyi = 0;
-          } else if (dispSq >= 0.06 || speedSq >= 0.06) {
+          } else if (dispSq >= 0.25 || speedSq >= 0.25) {
             anyMoving = true;
           }
 
@@ -356,7 +345,6 @@ export default function ParticleText({
           vx[i] = vxi;
           vy[i] = vyi;
 
-          // Map displacement to one of 5 opacity buckets (farther -> lower opacity)
           const disp = Math.sqrt(dispSq);
           let level = 4;
           if (disp > 75) level = 0;
@@ -372,7 +360,6 @@ export default function ParticleText({
         settled = !anyMoving && !pointerActive;
       }
 
-      // Render frame
       if (settled && cachedCanvas) {
         drawStaticFrame();
       } else {
@@ -380,11 +367,14 @@ export default function ParticleText({
         ctx.clearRect(0, 0, width, height);
         ctx.fillStyle = fgColor;
 
-        const size = Math.max(1.25, gap * 0.88);
         for (let level = 0; level < OPACITY_LEVELS.length; level++) {
           const bCount = bucketCounts[level];
           if (bCount === 0) continue;
 
+          const size =
+            level === OPACITY_LEVELS.length - 1
+              ? gap + 0.25
+              : Math.max(1, gap * 0.78);
           const bucket = buckets[level];
           ctx.globalAlpha = OPACITY_LEVELS[level];
           ctx.beginPath();
@@ -405,6 +395,7 @@ export default function ParticleText({
     const startLoop = () => {
       if (disposed || reducedMotion || !isInView || !isTabVisible) return;
       if (rafId === 0) {
+        lastTime = performance.now();
         rafId = requestAnimationFrame(tick);
       }
     };

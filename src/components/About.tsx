@@ -12,8 +12,8 @@ export default function About() {
       <AsciiRain />
       <div className="gutter relative z-10 mx-auto flex min-h-[calc(100svh-3.5rem)] max-w-[1440px] flex-col justify-between pb-20 sm:pb-28">
         <div className="grid items-start gap-12 lg:grid-cols-12">
-          {/* Left: About Yourself */}
-          <div className="space-y-7 pt-16 sm:pt-24 lg:col-span-7">
+          {/* Left: About Yourself (second on mobile, first on desktop) */}
+          <div className="order-2 space-y-7 pt-4 sm:pt-8 lg:order-1 lg:col-span-7 lg:pt-24">
             <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-muted">
               {site.about.label}
             </p>
@@ -64,8 +64,8 @@ export default function About() {
             </dl>
           </div>
 
-          {/* Right: Interactive Black Metallic ID Card Playground (flush to top line) */}
-          <div className="lg:col-span-5">
+          {/* Right: Interactive Black Metallic ID Card Playground (first on mobile, second on desktop) */}
+          <div className="order-1 lg:order-2 lg:col-span-5">
             <IdCardShowcase />
           </div>
         </div>
