@@ -6,10 +6,12 @@ import { site } from "@/data/site";
 
 interface ResumeActionsProps {
   variant?: "hero" | "section";
+  showDownload?: boolean;
 }
 
 export default function ResumeActions({
   variant = "section",
+  showDownload = true,
 }: ResumeActionsProps) {
   const [open, setOpen] = useState(false);
 
@@ -46,17 +48,19 @@ export default function ResumeActions({
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="border border-fg bg-fg px-4 py-2 text-[11px] font-medium uppercase tracking-[0.16em] text-bg transition-opacity hover:opacity-85"
+          className="border border-line px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-fg transition-colors hover:border-fg"
         >
           {site.resume.viewLabel}
         </button>
-        <a
-          href={site.resume.pdfUrl}
-          download={site.resume.fileName}
-          className="border border-line px-4 py-2 text-[11px] font-medium uppercase tracking-[0.16em] text-fg transition-colors hover:border-fg"
-        >
-          {site.resume.downloadLabel} PDF
-        </a>
+        {showDownload ? (
+          <a
+            href={site.resume.pdfUrl}
+            download={site.resume.fileName}
+            className="border border-line px-4 py-2 text-[11px] font-medium uppercase tracking-[0.16em] text-fg transition-colors hover:border-fg"
+          >
+            {site.resume.downloadLabel} PDF
+          </a>
+        ) : null}
       </div>
       <ResumeModal open={open} onClose={() => setOpen(false)} />
     </>

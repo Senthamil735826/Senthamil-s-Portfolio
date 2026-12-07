@@ -17,12 +17,12 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="flex flex-col justify-between gap-6 pt-6 lg:flex-row lg:items-end">
-          <div className="w-full text-center lg:w-auto lg:text-left">
+        <div className="flex flex-col items-center justify-center gap-6 pt-6">
+          <div className="w-full text-center">
             <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-muted">
               Socials
             </p>
-            <ul className="mt-2 flex flex-row flex-wrap items-center justify-center gap-5 lg:mt-1.5 lg:flex-col lg:items-start lg:gap-1">
+            <ul className="mt-2 flex flex-row flex-wrap items-center justify-center gap-5">
               {site.contact.socials.map((social) => (
                 <li key={social.label}>
                   <a

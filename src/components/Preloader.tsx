@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { LOGO_PATHS } from "@/data/logoPaths";
 
-const DRAW_MS = 6500;
+const DRAW_MS = 3200;
 const RAMP = " .:-=+*#%@";
 const GLY = "01{}<>/\\|+*#%&@$=~^:;";
 
@@ -80,7 +80,7 @@ export default function Preloader() {
         if (disposed || !pl) return;
         pl.classList.add("pl-ready");
         ready = true;
-      }, reduce ? 0 : 700);
+      }, reduce ? 0 : 350);
     }
 
     function startDraw() {
@@ -115,11 +115,7 @@ export default function Preloader() {
       drawRaf = requestAnimationFrame(frame);
     }
 
-    if (logo.complete) {
-      startDraw();
-    } else {
-      logo.addEventListener("load", startDraw, { once: true });
-    }
+    startDraw();
 
     function burst(done: () => void) {
       if (!fx || !logo) return;
@@ -202,14 +198,14 @@ export default function Preloader() {
             dx: Math.cos(ang),
             dy: Math.sin(ang),
             far: diag * (0.55 + Math.random() * 1.0),
-            delay: (dist / (r.width * 0.7)) * 260 + Math.random() * 90,
-            life: 1100 + Math.random() * 700,
+            delay: (dist / (r.width * 0.7)) * 180 + Math.random() * 60,
+            life: 850 + Math.random() * 500,
             flick: Math.random() * 80,
           });
         }
       }
 
-      const ASM = 320;
+      const ASM = 220;
       const T0 = performance.now();
       g.textAlign = "center";
       g.textBaseline = "middle";
@@ -283,7 +279,7 @@ export default function Preloader() {
       burst(fin);
       revealTimer = window.setTimeout(() => {
         pl.classList.add("pl-reveal");
-      }, 650);
+      }, 400);
     }
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -320,6 +316,8 @@ export default function Preloader() {
           ref={logoRef}
           alt="Logo"
           draggable={false}
+          loading="eager"
+          decoding="async"
           src="/logo.png"
         />
         <svg id="plSvg" ref={svgRef} viewBox="0 0 564 564" aria-hidden="true">

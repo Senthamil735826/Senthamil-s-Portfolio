@@ -286,7 +286,7 @@ export default function IdCardShowcase() {
               </p>
               <div className="flex items-center justify-between gap-2 pt-0.5 text-[10.5px] tracking-[0.06em] text-zinc-400">
                 <span className="font-medium text-zinc-200">
-                  {site.resume.headline}
+                  AI &amp; Data Science
                 </span>
                 <span className="uppercase tracking-[0.12em]">
                   AI &middot; Full-Stack

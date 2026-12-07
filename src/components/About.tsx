@@ -18,14 +18,6 @@ export default function About() {
               {site.about.label}
             </p>
 
-            <div className="inline-flex items-center gap-2 border border-line px-3 py-1 text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
-              <span
-                aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full bg-emerald-500"
-              />
-              <span>Open to work &middot; Chennai, IN</span>
-            </div>
-
             <h2 className="font-display text-4xl leading-[0.94] tracking-[0.02em] sm:text-6xl">
               {site.about.statement}
             </h2>
@@ -41,27 +33,8 @@ export default function About() {
               >
                 View work
               </a>
-              <a
-                href="#contact"
-                className="border border-line px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-fg transition-colors hover:border-fg"
-              >
-                Get in touch
-              </a>
-              <ResumeActions variant="section" />
+              <ResumeActions variant="section" showDownload={false} />
             </div>
-
-            <dl className="grid grid-cols-1 gap-4 border-t border-line pt-6 sm:grid-cols-3">
-              {site.about.facts.map((fact) => (
-                <div key={fact.label}>
-                  <dt className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
-                    {fact.label}
-                  </dt>
-                  <dd className="mt-1 text-sm font-medium text-fg">
-                    {fact.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
           </div>
 
           {/* Right: Interactive Black Metallic ID Card Playground (first on mobile, second on desktop) */}
