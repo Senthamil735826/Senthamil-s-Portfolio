@@ -13,6 +13,17 @@ export interface ProjectItem {
   href?: string;
 }
 
+export interface ExperienceItem {
+  year: string;
+  step: string;
+  monogram: string;
+  period: string;
+  role: string;
+  company: string;
+  description: string;
+  tags: string[];
+}
+
 export interface FactItem {
   label: string;
   value: string;
@@ -104,8 +115,58 @@ export const site = {
     ] satisfies SkillGroup[],
   },
 
+  experience: {
+    label: "02 / EXPERIENCE",
+    items: [
+      {
+        year: "2025–26",
+        step: "01",
+        monogram: "NLP",
+        period: "Dec 2025 – Jan 2026 · 2 mos · On-site",
+        role: "AI / NLP Intern",
+        company: "RETECH Solutions Pvt Ltd · Tambaram",
+        description:
+          "Developed an NLP-based Next Word Prediction System using text preprocessing, tokenization, and language modeling to improve prediction accuracy and evaluate AI text generation.",
+        tags: ["Artificial Intelligence", "Python", "NLP", "Machine Learning"],
+      },
+      {
+        year: "2025",
+        step: "02",
+        monogram: "FE",
+        period: "Jun 2025 – Jul 2025 · 2 mos",
+        role: "Front-End Development Intern",
+        company: "cyfoxgen · Chennai",
+        description:
+          "Applied HTML, CSS, and JavaScript to build responsive, user-friendly web pages and completed a mini project focused on layout design and functional UI interactivity.",
+        tags: ["Front-End Development", "HTML", "CSS", "JavaScript"],
+      },
+      {
+        year: "2024",
+        step: "03",
+        monogram: "DS",
+        period: "Dec 2024 · 1 mo · Hybrid",
+        role: "Data Science Intern",
+        company: "VLOG Innovation LLP · Avadi",
+        description:
+          "Gained practical experience in data cleaning, transformation, and analysis, building interactive business intelligence dashboards with Microsoft Power BI and DAX.",
+        tags: ["Power BI", "DAX", "Data Analysis", "Datastream"],
+      },
+      {
+        year: "2024",
+        step: "04",
+        monogram: "IOT",
+        period: "Aug 2024 · 1 mo",
+        role: "IoT & Cloud Intern",
+        company: "CED, Anna University · Chennai",
+        description:
+          "Developed a real-time air monitoring system powered by cloud computing, exploring how IoT addresses environmental monitoring challenges.",
+        tags: ["Internet of Things (IoT)", "Cloud Computing"],
+      },
+    ] satisfies ExperienceItem[],
+  },
+
   work: {
-    label: "02 / SELECTED WORK",
+    label: "03 / SELECTED WORK",
     // [SAMPLE] Replace with your real projects. Add `href` to make a title a link.
     projects: [
       {
@@ -143,7 +204,7 @@ export const site = {
   },
 
   contact: {
-    label: "03 / CONTACT",
+    label: "04 / CONTACT",
     heading: "LET'S WORK TOGETHER",
     // [SAMPLE] Replace with your real email address
     email: "hello@senthamilselvan.dev",

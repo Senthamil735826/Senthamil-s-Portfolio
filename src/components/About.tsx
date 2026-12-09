@@ -1,9 +1,14 @@
+import Link from "next/link";
 import AsciiRain from "@/components/AsciiRain";
 import IdCardShowcase from "@/components/IdCardShowcase";
 import ResumeActions from "@/components/ResumeActions";
 import { site } from "@/data/site";
 
-export default function About() {
+interface AboutProps {
+  isStandalonePage?: boolean;
+}
+
+export default function About({ isStandalonePage = false }: AboutProps) {
   return (
     <section
       id="about"
@@ -27,12 +32,12 @@ export default function About() {
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <a
-                href="#work"
+              <Link
+                href={isStandalonePage ? "/#work" : "#work"}
                 className="border border-fg bg-fg px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-bg transition-opacity hover:opacity-85"
               >
                 View work
-              </a>
+              </Link>
               <ResumeActions variant="section" showDownload={false} />
             </div>
           </div>
@@ -42,6 +47,17 @@ export default function About() {
             <IdCardShowcase />
           </div>
         </div>
+
+        {isStandalonePage ? (
+          <div className="mt-14 border-t border-line pt-10">
+            <Link
+              href="/"
+              className="inline-block border border-fg bg-fg px-6 py-3 text-[11px] font-medium uppercase tracking-[0.16em] text-bg transition-opacity hover:opacity-85"
+            >
+              &larr; Back to Portfolio
+            </Link>
+          </div>
+        ) : null}
       </div>
     </section>
   );

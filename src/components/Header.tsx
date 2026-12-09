@@ -1,32 +1,20 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { site } from "@/data/site";
 
-function formatISTTime(date: Date): string {
-  return new Intl.DateTimeFormat("en-IN", {
-    timeZone: "Asia/Kolkata",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: false,
-  }).format(date);
-}
-
 export default function Header() {
-  const [time, setTime] = useState<string>("--:--:--");
+  const pathname = usePathname();
   const [activeId, setActiveId] = useState<string>("home");
 
   useEffect(() => {
-    const updateClock = () => {
-      setTime(`${formatISTTime(new Date())} IST`);
-    };
-    updateClock();
-    const timer = window.setInterval(updateClock, 1000);
-    return () => window.clearInterval(timer);
-  }, []);
+    if (pathname === "/about") {
+      setActiveId("about");
+      return;
+    }
 
-  useEffect(() => {
     const ids = site.header.nav.map((item) => item.id);
     const sections = ids
       .map((id) => document.getElementById(id))
@@ -69,31 +57,29 @@ export default function Header() {
     }
 
     return () => observer.disconnect();
-  }, []);
+  }, [pathname]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg">
-      <div className="gutter mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em]">
-          <span
-            aria-hidden="true"
-            className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-fg"
-          />
-          <span className="truncate">{site.header.location}</span>
-          <span className="text-muted tabular-nums" aria-label="Local time in IST">
-            {time}
-          </span>
-        </div>
-
+      <div className="gutter mx-auto flex h-14 max-w-[1440px] items-center justify-end gap-3">
         <nav aria-label="Primary navigation" className="shrink-0">
           <ul className="flex items-center gap-3 sm:gap-6">
             {site.header.nav.map((item) => {
-              const isActive = activeId === item.id;
+              const isActive =
+                pathname === "/about"
+                  ? item.id === "about"
+                  : activeId === item.id;
+              const href =
+                item.id === "about"
+                  ? "/about"
+                  : pathname === "/"
+                  ? `#${item.id}`
+                  : `/#${item.id}`;
               return (
                 <li key={item.id}>
-                  <a
-                    href={`#${item.id}`}
-                    aria-current={isActive ? "location" : undefined}
+                  <Link
+                    href={href}
+                    aria-current={isActive ? "page" : undefined}
                     className={`inline-block py-1 text-[11px] uppercase tracking-[0.14em] transition-colors ${
                       isActive
                         ? "border-b border-fg font-semibold text-fg"
@@ -101,7 +87,7 @@ export default function Header() {
                     }`}
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               );
             })}
